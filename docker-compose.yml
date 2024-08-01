@@ -1,0 +1,22 @@
+services:
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    restart: always
+    depends_on:
+      - fast-api-server
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+
+  fast-api-server:
+    container_name: fast-api-server
+    build:
+      context: .
+      dockerfile: Dockerfile
+    hostname: fast-api-server
+    expose:
+      - 3000
+    restart: always
